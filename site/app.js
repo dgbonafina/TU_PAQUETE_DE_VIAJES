@@ -5,7 +5,7 @@ const detailsIds=['creditos','privacidad','condiciones'];function revealDetails(
 /* v3: animaciones progresivas sin dependencias; contenido visible si no hay soporte */
 (function(){
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const targets=Array.from(document.querySelectorAll('.section > .eyebrow,.section > h2,.section > p:not(.note),.cards > article,.services > article,.gallery > figure,.videoFeature,.trustgrid > article,.newsgrid > article,.consultgrid > div,.consultgrid > form'));
+  const targets=Array.from(document.querySelectorAll('.section > .eyebrow,.section > h2,.section > p:not(.note),.cards > article,.services > article,.gallery > figure,.videoFeature,.trustgrid > article,.newsgrid > article,.consultgrid > div,.consultgrid > form,.discover-grid > button,.proof-copy,.proof-image'));
   let observer;
   function makeVisible(el,animate){
     if(!el.classList.contains('reveal-pending'))return;
@@ -25,7 +25,7 @@ const detailsIds=['creditos','privacidad','condiciones'];function revealDetails(
         if(el.getBoundingClientRect().top>window.innerHeight||el.hidden){
           const pos=Array.from(el.parentElement.children).indexOf(el);
           el.classList.add('reveal-pending');
-          if(el.matches('article,figure'))el.classList.add('reveal-delay-'+(pos%4));
+          if(el.matches('article,figure,.interest'))el.classList.add('reveal-delay-'+(pos%4));
           observer.observe(el);
         }
       });
@@ -56,3 +56,6 @@ const detailsIds=['creditos','privacidad','condiciones'];function revealDetails(
   document.addEventListener('change',schedule);
   schedule();
 })();
+
+/* v4: accesos temáticos */
+document.querySelectorAll('[data-interest]').forEach(button=>{button.addEventListener('click',()=>{const cat=document.getElementById('category'),search=document.getElementById('search');if(!cat||!search)return;search.value='';cat.value=button.dataset.interest;cat.dispatchEvent(new Event('change',{bubbles:true}));location.hash='experiencias';document.getElementById('experiencias').scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});cat.focus({preventScroll:true})})});
