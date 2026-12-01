@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dgbonafina.github.io/TU_PAQUETE_DE_VIAJES/sitemap.xml
